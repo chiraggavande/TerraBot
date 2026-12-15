@@ -45,9 +45,30 @@ Additional tools and dependencies will be introduced as development progresses.
 
 ```text
 terrabot/
-├── docs/       # Project documentation
-└── src/        # ROS 2 packages
+├── docs/                           # Project documentation
+│   ├── architecture/               # Node graph, interfaces, TF tree, design decisions
+│   ├── setup/                      # Environment setup and build guides
+│   ├── levels/                     # Per-level plans and checklists
+│   │   ├── level1_robot_foundation/
+│   │   ├── level2_navigation/
+│   │   ├── level3_arm_camera/
+│   │   ├── level4_plant_health/
+│   │   └── level5_integration/
+│   ├── images/                     # Diagrams and screenshots
+│   └── reports/                    # Test results and milestone reports
+└── src/                            # ROS 2 packages
+    ├── terrabot_interfaces/        # Custom msgs, srvs and actions
+    ├── terrabot_description/       # URDF/Xacro, meshes, RViz configs (L1, L3)
+    ├── terrabot_gazebo/            # Garden world, models, sim launch (L1)
+    ├── terrabot_control/           # ros2_control configs and controllers (L1, L3)
+    ├── terrabot_navigation/        # SLAM, maps, Nav2, waypoints (L2)
+    ├── terrabot_manipulation/      # Arm motion and inspection poses (L3)
+    ├── terrabot_vision/            # Camera integration and OpenCV (L3, L4)
+    ├── terrabot_plant_health/      # Health tracking and notifications (L4)
+    └── terrabot_bringup/           # Full-system launch and mission manager (L5)
 ```
+
+Each directory contains a `README.md` describing its purpose.
 
 ## 🚀 Getting Started
 
